@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Poema com Luzes</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0a0a0a, #000);
+      overflow: hidden;
+      font-family: "Georgia", serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    .poema {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      font-size: 1.3rem;
+      line-height: 1.8;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .estrela {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: white;
+      border-radius: 50%;
+      animation: brilhar 3s infinite alternate;
+      opacity: 0.8;
+    }
+
+    @keyframes brilhar {
+      from { opacity: 0.2; transform: scale(1); }
+      to { opacity: 1; transform: scale(1.5); }
+    }
+  </style>
+</head>
+<body>
+  <div class="poema">
+    <p>
+      No silêncio da noite encontro<br>
+      as respostas que o dia esconde.<br>
+      Cada estrela é um sussurro,<br>
+      lembrando que a escuridão também brilha.<br><br>
+      O tempo passa, mas o coração<br>
+      guarda luzes que nunca se apagam.<br>
+      Somos feitos de poeira, sonhos<br>
+      e da esperança que ilumina o caminho.
+    </p>
+  </div>
+
+  <script>
+    // Criando estrelas de luz no fundo
+    for (let i = 0; i < 50; i++) {
+      let estrela = document.createElement("div");
+      estrela.classList.add("estrela");
+      estrela.style.top = Math.random() * 100 + "vh";
+      estrela.style.left = Math.random() * 100 + "vw";
+      estrela.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(estrela);
+    }
+  </script>
+</body>
+</html>
